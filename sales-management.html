@@ -1,0 +1,375 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Sales Management - Gulmira Portfolio</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <noscript>
+        <link rel="stylesheet" href="assets/css/noscript.css" />
+    </noscript>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper" class="fade-in">
+
+    <!-- Header -->
+    <header id="header">
+        <a href="index.html" class="logo">My Portfolio</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <ul class="links">
+            <li>
+                <a href="index.html">Excel Dashboards</a>
+            </li>
+            <li class="active">
+                <a href="sales-management.html">Sales Management Project</a>
+            </li>
+        </ul>
+
+        <ul class="icons">
+            <li>
+                <a href="https://github.com/kussaiynkyzy-gulmira"
+                   class="icon brands fa-github"
+                   target="_blank" rel="noopener">
+                    <span class="label">GitHub</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://linkedin.com/in/gulmira-kusajynkyzy-1770181b9"
+                   class="icon brands fa-linkedin"
+                   target="_blank" rel="noopener">
+                    <span class="label">LinkedIn</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main -->
+    <div id="main">
+
+        <!-- Project Introduction -->
+        <article class="post featured">
+
+            <header class="major">
+                <h2>Sales Management</h2>
+
+                <p>
+                    An end-to-end sales analysis project using SQL and Power BI.
+                    The project focuses on data extraction, cleansing,
+                    transformation, data modeling and interactive dashboard
+                    development to support business decision-making.
+                </p>
+            </header>
+
+            <!-- Project Screenshots -->
+            <section>
+                <h2>Project Overview</h2>
+
+                <div class="row">
+                    <div class="col-6 col-12-small">
+                        <h3>Power BI Report</h3>
+                        <a href="https://app.powerbi.com/view?r=eyJrIjoiZGQ2YjI1NjgtMDFiYS00YTMzLTgxZTEtYjM5ZTEyY2M1YTBiIiwidCI6IjMzYTJhMWQwLTI1MDgtNGJkNC05M2Y0LWRlYmRhMDM1MmFmYyIsImMiOjh9"
+                           target="_blank" rel="noopener"
+                           class="image fit">
+                            <img src="images/PowerBi_Report.png"
+                                 alt="Power BI Sales Management Report" />
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-12-small">
+                        <h3>Data Model</h3>
+                        <a href="images/Model.png"
+                           target="_blank" rel="noopener"
+                           class="image fit">
+                            <img src="images/Model.png"
+                                 alt="Power BI Data Model" />
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-12-small">
+                        <h3>SQL Queries</h3>
+                        <a href="images/SQL.png"
+                           target="_blank" rel="noopener"
+                           class="image fit">
+                            <img src="images/SQL.png"
+                                 alt="SQL Data Transformation" />
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-12-small">
+                        <h3>Data Preparation</h3>
+                        <a href="images/Data.png"
+                           target="_blank" rel="noopener"
+                           class="image fit">
+                            <img src="images/Data.png"
+                                 alt="Data Preparation" />
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- SQL Section -->
+        <section class="post">
+
+            <header class="major">
+                <h2>Data Cleansing &amp; Transformation (SQL)</h2>
+            </header>
+
+            <p>
+                To create the necessary data model for doing analysis and
+                fulfilling the business needs defined in the user stories,
+                the following tables were extracted using SQL.
+            </p>
+
+            <p>
+                One data source (sales budgets) was provided in Excel format
+                and connected to the data model in a later step of the process.
+            </p>
+
+            <p>
+                Below are the SQL statements for cleansing and transforming
+                the necessary data.
+            </p>
+
+            <h3>DIM_Calendar</h3>
+
+            <pre><code class="language-sql">
+-- Cleansed DIM_Date Table --
+SELECT
+    [DateKey],
+    [FullDateAlternateKey] AS Date,
+    --[DayNumberOfWeek],
+    [EnglishDayNameOfWeek] AS Day,
+    --[SpanishDayNameOfWeek],
+    --[FrenchDayNameOfWeek],
+    --[DayNumberOfMonth],
+    --[DayNumberOfYear],
+    --[WeekNumberOfYear],
+    [EnglishMonthName] AS Month,
+    LEFT([EnglishMonthName], 3) AS MonthShort,
+    [MonthNumberOfYear] AS MonthNo,
+    [CalendarQuarter] AS Quarter,
+    [CalendarYear] AS Year
+FROM
+    [AdventureWorksDW2019].[dbo].[DimDate]
+WHERE
+    CalendarYear >= 2019;
+            </code></pre>
+
+            <h3>DIM_Customers</h3>
+
+            <pre><code class="language-sql">
+-- Cleansed DIM_Customers Table --
+SELECT
+    c.customerkey AS CustomerKey,
+    c.firstname AS [First Name],
+    c.lastname AS [Last Name],
+    c.firstname + ' ' + c.lastname AS [Full Name],
+    CASE c.gender
+        WHEN 'M' THEN 'Male'
+        WHEN 'F' THEN 'Female'
+    END AS Gender,
+    c.datefirstpurchase AS DateFirstPurchase,
+    g.city AS [Customer City]
+FROM
+    [AdventureWorksDW2019].[dbo].[DimCustomer] AS c
+    LEFT JOIN dbo.dimgeography AS g
+        ON g.geographykey = c.geographykey
+ORDER BY
+    CustomerKey ASC;
+            </code></pre>
+
+            <h3>DIM_Products</h3>
+
+            <pre><code class="language-sql">
+-- Cleansed DIM_Products Table --
+SELECT
+    p.[ProductKey],
+    p.[ProductAlternateKey] AS ProductItemCode,
+    p.[EnglishProductName] AS [Product Name],
+    ps.EnglishProductSubcategoryName AS [Sub Category],
+    pc.EnglishProductCategoryName AS [Product Category],
+    p.[Color] AS [Product Color],
+    p.[Size] AS [Product Size],
+    p.[ProductLine] AS [Product Line],
+    p.[ModelName] AS [Product Model Name],
+    p.[EnglishDescription] AS [Product Description],
+    ISNULL(p.Status, 'Outdated') AS [Product Status]
+FROM
+    [AdventureWorksDW2019].[dbo].[DimProduct] AS p
+    LEFT JOIN dbo.DimProductSubcategory AS ps
+        ON ps.ProductSubcategoryKey = p.ProductSubcategoryKey
+    LEFT JOIN dbo.DimProductCategory AS pc
+        ON ps.ProductCategoryKey = pc.ProductCategoryKey
+ORDER BY
+    p.ProductKey ASC;
+            </code></pre>
+
+            <h3>FACT_InternetSales</h3>
+
+            <pre><code class="language-sql">
+-- Cleansed FACT_InternetSales Table --
+SELECT
+    [ProductKey],
+    [OrderDateKey],
+    [DueDateKey],
+    [ShipDateKey],
+    [CustomerKey],
+    [SalesOrderNumber],
+    [SalesAmount]
+FROM
+    [AdventureWorksDW2019].[dbo].[FactInternetSales]
+WHERE
+    LEFT(OrderDateKey, 4) >= YEAR(GETDATE()) - 2
+ORDER BY
+    OrderDateKey ASC;
+            </code></pre>
+
+        </section>
+
+        <!-- Data Model -->
+        <section class="post">
+
+            <header>
+                <h2>Data Model</h2>
+            </header>
+
+            <p>
+                Below is the data model after the cleansed and prepared
+                tables were loaded into Power BI.
+            </p>
+
+            <p>
+                The data model also shows how FACT_Budget has been connected
+                to FACT_InternetSales and the other necessary dimension tables,
+                creating the relationships required for sales analysis.
+            </p>
+
+            <a href="https://analyzewithaliportfolio.wordpress.com/wp-content/uploads/2021/02/datamodel-1.png?w=1024"
+               target="_blank" rel="noopener"
+               class="image fit">
+                <img
+                    src="https://analyzewithaliportfolio.wordpress.com/wp-content/uploads/2021/02/datamodel-1.png?w=1024"
+                    alt="Sales Management Power BI Data Model" />
+            </a>
+
+        </section>
+
+        <!-- Dashboard -->
+        <section class="post">
+
+            <header>
+                <h2>Sales Management Dashboard</h2>
+            </header>
+
+            <p>
+                The finished Sales Management Dashboard consists of three
+                pages. The first page works as an overview dashboard, while
+                the other two pages focus on combining tables and presenting
+                detailed visualizations of sales over time, by customers
+                and by products.
+            </p>
+
+            <p>
+                <strong>
+                    Click the picture below to open the interactive dashboard
+                    and explore the report!
+                </strong>
+            </p>
+
+            <a href="https://app.powerbi.com/view?r=eyJrIjoiZGQ2YjI1NjgtMDFiYS00YTMzLTgxZTEtYjM5ZTEyY2M1YTBiIiwidCI6IjMzYTJhMWQwLTI1MDgtNGJkNC05M2Y0LWRlYmRhMDM1MmFmYyIsImMiOjh9"
+               target="_blank" rel="noopener"
+               class="image fit">
+                <img
+                    src="https://analyzewithaliportfolio.wordpress.com/wp-content/uploads/2021/02/dashboard-2.png?w=825"
+                    alt="Sales Management Power BI Dashboard" />
+            </a>
+
+            <ul class="actions special">
+                <li>
+                    <a href="https://app.powerbi.com/view?r=eyJrIjoiZGQ2YjI1NjgtMDFiYS00YTMzLTgxZTEtYjM5ZTEyY2M1YTBiIiwidCI6IjMzYTJhMWQwLTI1MDgtNGJkNC05M2Y0LWRlYmRhMDM1MmFmYyIsImMiOjh9"
+                       class="button primary"
+                       target="_blank" rel="noopener">
+                        Open Interactive Dashboard
+                    </a>
+                </li>
+            </ul>
+
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <section class="split contact">
+
+            <section class="alt">
+                <h3>Location</h3>
+                <p>Budapest, Hungary</p>
+            </section>
+
+            <section>
+                <h3>Phone</h3>
+                <p>(+36) 205-303-994</p>
+            </section>
+
+            <section>
+                <h3>Email</h3>
+                <p>
+                    <a href="mailto:gulmira.kusajynkyzy@gmail.com">
+                        gulmira.kusajynkyzy@gmail.com
+                    </a>
+                </p>
+            </section>
+
+            <section>
+                <h3>Social</h3>
+                <ul class="icons alt">
+                    <li>
+                        <a href="https://linkedin.com/in/gulmira-kusajynkyzy-1770181b9"
+                           class="icon brands alt fa-linkedin"
+                           target="_blank" rel="noopener">
+                            <span class="label">LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/kussaiynkyzy-gulmira"
+                           class="icon brands alt fa-github"
+                           target="_blank" rel="noopener">
+                            <span class="label">GitHub</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+        </section>
+    </footer>
+
+    <!-- Copyright -->
+    <div id="copyright">
+        <ul>
+            <li>&copy; Gulmira</li>
+            <li>Design: HTML5 UP</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.scrollex.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
