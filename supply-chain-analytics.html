@@ -1,45 +1,46 @@
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
-    <title>Supply Chain Analytics | Gulmira Portfolio</title>
+    <title>Retail Supply Chain Analytics | Gulmira Portfolio</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Retail supply chain analytics case study for Nordmark Retail Group, covering sales, inventory, low-stock monitoring, data foundations and Power BI dashboards." />
     <link rel="stylesheet" href="assets/css/main.css" />
     <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
     <style>
-        .powerbi-container {
-            position: relative;
-            width: 100%;
-            min-height: 600px;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            background: #f3f3f3;
-        }
-        .powerbi-container iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-        @media screen and (max-width: 736px) {
-            .powerbi-container {
-                min-height: 420px;
-                aspect-ratio: 4 / 3;
-            }
+        .project-lead { max-width: 900px; margin: 0 auto; }
+        .project-nav { display:flex; flex-wrap:wrap; gap:.55rem; justify-content:center; margin:1.5rem 0 0; }
+        .project-nav a { font-size:.78rem; padding:.45rem .7rem; border:1px solid #ddd; border-radius:3px; text-decoration:none; }
+        .metric-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
+        .metric-card { background:#f5f6f7; border-left:3px solid #2196e8; padding:1rem; min-width:0; }
+        .metric-card strong { display:block; font-size:1.45rem; line-height:1.3; overflow-wrap:anywhere; }
+        .metric-card span { display:block; font-size:.78rem; color:#666; margin-top:.3rem; }
+        .callout { padding:1rem 1.25rem; background:#f5f6f7; border-left:4px solid #2196e8; margin:1.5rem 0; }
+        .callout p:last-child { margin-bottom:0; }
+        .dashboard-shot { margin:1.5rem 0 2rem; }
+        .dashboard-shot img { display:block; width:100%; height:auto; border:1px solid #ddd; border-radius:4px; }
+        .dashboard-shot figcaption { font-size:.82rem; color:#666; margin-top:.6rem; }
+        .two-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+        .info-card { padding:1.1rem; background:#f5f6f7; margin-bottom:1rem; }
+        .info-card h3,.info-card h4 { margin-top:0; }
+        .tag { display:inline-block; padding:.18rem .5rem; background:#e8f3fb; color:#176da8; border-radius:3px; font-size:.72rem; margin:.1rem .2rem .1rem 0; }
+        .table-wrapper table td,.table-wrapper table th { vertical-align:top; }
+        .small-note { font-size:.82rem; color:#666; }
+        .powerbi-container { position:relative; width:100%; min-height:600px; aspect-ratio:16/9; overflow:hidden; background:#f3f3f3; }
+        .powerbi-container iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+        @media screen and (max-width:980px) { .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media screen and (max-width:736px) {
+            .two-col { grid-template-columns:1fr; }
+            .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+            .metric-card { padding:.75rem; }
+            .metric-card strong { font-size:1.15rem; }
+            .powerbi-container { min-height:420px; aspect-ratio:4/3; }
         }
     </style>
 </head>
-
 <body class="is-preload">
 <div id="wrapper" class="fade-in">
-
-    <!-- HEADER -->
-    <header id="header">
-        <a href="index.html" class="logo">My Portfolio</a>
-    </header>
-
-    <!-- NAVIGATION -->
+    <header id="header"><a href="index.html" class="logo">My Portfolio</a></header>
     <nav id="nav">
         <ul class="links">
             <li><a href="index.html">Excel Dashboards</a></li>
@@ -48,417 +49,193 @@
             <li class="active"><a href="supply-chain-analytics.html">Supply Chain Analytics</a></li>
         </ul>
         <ul class="icons">
-            <li>
-                <a href="https://github.com/kussaiynkyzy-gulmira"
-                   class="icon brands fa-github" target="_blank" rel="noopener">
-                    <span class="label">GitHub</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://linkedin.com/in/gulmira-kusajynkyzy-1770181b9"
-                   class="icon brands fa-linkedin" target="_blank" rel="noopener">
-                    <span class="label">LinkedIn</span>
-                </a>
-            </li>
+            <li><a href="https://github.com/kussaiynkyzy-gulmira" class="icon brands fa-github" target="_blank" rel="noopener"><span class="label">GitHub</span></a></li>
+            <li><a href="https://linkedin.com/in/gulmira-kusajynkyzy-1770181b9" class="icon brands fa-linkedin" target="_blank" rel="noopener"><span class="label">LinkedIn</span></a></li>
         </ul>
     </nav>
 
-    <!-- MAIN CONTENT -->
     <div id="main">
-
-        <!-- PROJECT INTRODUCTION -->
         <article class="post featured">
-            <header class="major">
-                <span class="date">Business Intelligence | Power BI | Supply Chain Analytics</span>
-                <h2>Supply Chain<br />Analytics Project</h2>
-                <p>
-                    Using data to understand supply chain performance, monitor
-                    operational indicators and support informed business decisions.
-                    This project presents an interactive Power BI report designed
-                    to help explore supply chain data from a business perspective.
-                </p>
+            <header class="major project-lead">
+                <span class="date">Retail Operations · Business Intelligence · Power BI</span>
+                <h2>Retail Supply Chain<br />Analytics</h2>
+                <p><strong>From inventory visibility to better replenishment decisions.</strong></p>
+                <p>How can an omnichannel retailer balance product availability with the cost of holding inventory? This project explores that question through sales activity, inventory snapshots and inventory movements for the fictional Nordmark Retail Group.</p>
+                <p><span class="tag">Power BI</span><span class="tag">Retail Analytics</span><span class="tag">Inventory Management</span><span class="tag">Bronze → Silver Data</span></p>
             </header>
-
-            <ul class="actions special">
-                <li><a href="#business-problem" class="button primary">Explore the Business Case</a></li>
-            </ul>
+            <ul class="actions special"><li><a href="#dashboards" class="button primary">Explore the dashboards</a></li><li><a href="#business-context" class="button">Understand the business case</a></li></ul>
+            <nav class="project-nav" aria-label="Project sections">
+                <a href="#business-context">Business context</a><a href="#stakeholders">Stakeholders</a><a href="#data-foundation">Data foundation</a><a href="#executive-dashboard">Executive view</a><a href="#inventory-dashboard">Inventory view</a><a href="#insights">Insights</a><a href="#next-steps">Next steps</a>
+            </nav>
         </article>
 
-        <!-- 1. BUSINESS PROBLEM -->
-        <section class="post" id="business-problem">
-            <header class="major">
-                <h2>1. Introduction to the Business Problem</h2>
-            </header>
-            <p>
-                Supply chain teams need reliable information to understand how
-                products, inventory, suppliers and orders are performing. When
-                operational data is spread across different sources, it can be
-                difficult to identify delays, monitor costs, evaluate supplier
-                performance and understand where attention is needed.
-            </p>
-            <p>
-                This project uses a Power BI dashboard to bring supply chain
-                information into an interactive reporting environment. The
-                dashboard gives users a way to explore available metrics, compare
-                performance across relevant dimensions and investigate potential
-                operational improvement areas.
-            </p>
-
-            <h3>Key Business Challenges</h3>
-            <ul>
-                <li><strong>Inventory Visibility:</strong> Understanding stock levels and identifying products or locations that may require attention.</li>
-                <li><strong>Order Fulfilment:</strong> Monitoring order progress and delivery performance to help identify potential delays.</li>
-                <li><strong>Supplier Performance:</strong> Comparing supplier-related measures to understand reliability and operational contribution.</li>
-                <li><strong>Cost Management:</strong> Reviewing supply chain costs and looking for opportunities to improve operational efficiency.</li>
-                <li><strong>Performance Monitoring:</strong> Bringing key indicators together so stakeholders can explore trends and make data-informed decisions.</li>
-            </ul>
-
-            <h3>Business Problem Statement</h3>
-            <blockquote>
-                How can supply chain data be used to improve operational visibility,
-                monitor inventory and fulfilment performance, evaluate suppliers
-                and identify opportunities to make the supply chain more efficient?
-            </blockquote>
-        </section>
-
-        <!-- 2. BUSINESS REQUEST AND STAKEHOLDERS -->
-        <section class="post">
-            <header class="major">
-                <h2>2. Business Request &amp; Stakeholder Requirements</h2>
-            </header>
-            <h3>Business Request</h3>
-            <p>
-                The business requires an interactive reporting solution that
-                provides a consolidated view of supply chain performance. Users
-                should be able to review the available indicators, identify
-                changes over time and investigate performance across the
-                categories and business dimensions included in the report.
-            </p>
-
-            <h3>Stakeholder Requirements</h3>
-            <ul>
-                <li>Provide an accessible overview of key supply chain indicators.</li>
-                <li>Enable users to explore trends and compare performance.</li>
-                <li>Support investigation of inventory, orders, suppliers and costs where those fields are available.</li>
-                <li>Allow interactive filtering to investigate specific segments of the data.</li>
-                <li>Present information clearly to support operational and management decisions.</li>
-            </ul>
-
-            <h3>Stakeholders</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr><th>Stakeholder</th><th>Business Need</th><th>Expected Outcome</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Supply Chain Manager</td>
-                            <td>Monitor overall supply chain performance.</td>
-                            <td>Improved operational visibility and prioritization.</td>
-                        </tr>
-                        <tr>
-                            <td>Inventory Manager</td>
-                            <td>Understand stock levels and inventory patterns.</td>
-                            <td>Better-informed inventory planning.</td>
-                        </tr>
-                        <tr>
-                            <td>Procurement Team</td>
-                            <td>Review supplier and purchasing performance.</td>
-                            <td>More informed supplier and procurement decisions.</td>
-                        </tr>
-                        <tr>
-                            <td>Management</td>
-                            <td>Understand trends and monitor business indicators.</td>
-                            <td>Data-driven operational and strategic decisions.</td>
-                        </tr>
-                    </tbody>
-                </table>
+        <section class="post" id="business-context">
+            <header class="major"><h2>1. The business problem</h2><p>Why sales, inventory and availability must be understood together</p></header>
+            <p>Nordmark Retail Group is a mid-sized European omnichannel retailer with physical stores and a growing e-commerce channel. As customer demand shifts between stores and online, the company must make sure the right products are available in the right places at the right time.</p>
+            <p>Inventory decisions involve trade-offs. Too little stock can create lost sales and a poor customer experience. Too much stock ties up working capital and can increase markdown exposure. A network can even hold sufficient total inventory while individual stores or channels experience shortages because stock is not positioned where demand occurs.</p>
+            <div class="callout"><strong>Business question</strong><p>How can Nordmark use sales, inventory and movement data to identify availability risks, understand stock distribution and make replenishment decisions more deliberately across its store and online network?</p></div>
+            <h3>What makes the problem difficult?</h3>
+            <div class="two-col">
+                <div class="info-card"><h4>Demand is variable</h4><p>Sales differ by product, category, location, channel and time. Historical sales provide context, but do not remove uncertainty about future demand.</p></div>
+                <div class="info-card"><h4>Inventory is distributed</h4><p>Stock is held across different locations. A healthy total can hide low availability for a particular SKU, store or channel.</p></div>
+                <div class="info-card"><h4>Teams optimize different outcomes</h4><p>Operations prioritize availability, finance watches inventory investment, and commercial teams focus on sales and product performance.</p></div>
+                <div class="info-card"><h4>Operational data has limitations</h4><p>Sales, snapshots and movement events describe different parts of the process. Their definitions, timing and granularity need to be understood before drawing conclusions.</p></div>
             </div>
         </section>
 
-        <!-- 3. OBJECTIVES AND KPIs -->
-        <section class="post">
-            <header class="major">
-                <h2>3. Business Objectives &amp; Key Performance Indicators</h2>
-            </header>
-            <p>
-                The dashboard is intended to help users evaluate supply chain
-                performance through the measures available in the underlying
-                dataset. The following objectives and KPI definitions provide
-                a business framework for interpreting the report.
-            </p>
+        <section class="post" id="stakeholders">
+            <header class="major"><h2>2. Who uses the analysis?</h2><p>Stakeholder needs translated into recurring decisions</p></header>
+            <div class="table-wrapper"><table>
+                <thead><tr><th>Stakeholder</th><th>What they need to understand</th><th>Decision supported</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Supply Chain Manager</strong></td><td>Availability, service risks and inventory efficiency across the network.</td><td>Prioritize operational issues and balance service with inventory investment.</td></tr>
+                    <tr><td><strong>Inventory Planner</strong></td><td>SKU-level stock positions, demand patterns and replenishment activity.</td><td>Review replenishment quantities, timing and stock imbalances.</td></tr>
+                    <tr><td><strong>Retail Operations Lead</strong></td><td>Repeated stock issues and differences between store locations.</td><td>Investigate location-specific execution and availability problems.</td></tr>
+                    <tr><td><strong>E-commerce Lead</strong></td><td>Online demand and stock availability for the WEB channel.</td><td>Coordinate online availability and inventory allocation.</td></tr>
+                    <tr><td><strong>Finance / Commercial Analyst</strong></td><td>Sales value proxy, inventory position and category performance.</td><td>Understand commercial contribution and the working-capital implications of stock.</td></tr>
+                </tbody>
+            </table></div>
+            <p class="small-note">The stakeholder roles and decision needs define the intended use of the Lite dataset; they are not claims that every decision is already automated by the current report.</p>
+        </section>
 
-            <h3>Business Objectives</h3>
+        <section class="post" id="data-foundation">
+            <header class="major"><h2>3. Data foundation</h2><p>A focused retail dataset designed around business questions</p></header>
+            <p>The Lite dataset represents a slice of Nordmark's retail supply chain across 2026–2028, covering store and online sales, inventory positions and inventory movements. The analytical workflow begins with raw Bronze tables and prepares a clean Silver layer that can later support a simple Kimball-style dimensional model in Power BI.</p>
+            <h3>Bronze tables in scope</h3>
+            <div class="table-wrapper"><table>
+                <thead><tr><th>Source table</th><th>What it contains</th><th>Why it matters</th></tr></thead>
+                <tbody>
+                    <tr><td><code>bronze__product_master__lite</code></td><td>SKU, product name, category, brand and unit cost.</td><td>Provides product descriptions and category groupings.</td></tr>
+                    <tr><td><code>bronze__location_master__lite</code></td><td>Location reference data, including stores, DC and web locations.</td><td>Enables analysis by location type and region.</td></tr>
+                    <tr><td><code>bronze__sales_transactions__lite</code></td><td>Sales transactions with raw date/time, quantity and unit price.</td><td>Supports daily or weekly sales volume and revenue proxy analysis.</td></tr>
+                    <tr><td><code>bronze__inventory_snapshots__lite</code></td><td>Daily on-hand quantity by date, location and SKU.</td><td>Shows inventory position over time.</td></tr>
+                    <tr><td><code>bronze__inventory_movements__lite</code></td><td>Sale, replenish and adjustment events, with quantity and from/to locations.</td><td>Helps explain how inventory changes and how replenishment behaves.</td></tr>
+                </tbody>
+            </table></div>
+            <h3>Five analytical questions</h3>
             <ol>
-                <li><strong>Improve Inventory Visibility</strong><p>Understand inventory levels and identify potential stock imbalances or replenishment needs.</p></li>
-                <li><strong>Monitor Order and Delivery Performance</strong><p>Explore order progress and delivery-related measures to identify fulfilment trends and possible delays.</p></li>
-                <li><strong>Evaluate Supplier Performance</strong><p>Compare supplier-related indicators to support procurement monitoring and supplier reviews.</p></li>
-                <li><strong>Understand Supply Chain Costs</strong><p>Review cost measures and investigate opportunities to improve efficiency.</p></li>
+                <li><strong>Availability:</strong> Where and when do products reach low or zero stock, by SKU and location?</li>
+                <li><strong>Sales impact:</strong> Which SKUs and locations drive sales volume and revenue proxy (quantity × unit price)?</li>
+                <li><strong>Inventory efficiency:</strong> Which products appear persistently overstocked relative to their sales activity?</li>
+                <li><strong>Replenishment behavior:</strong> How frequently do replenishment events occur, and for which products and locations?</li>
+                <li><strong>Data alignment:</strong> Do inventory movements and snapshots broadly move in a direction consistent with sales and replenishment?</li>
             </ol>
+            <div class="callout"><strong>Data-quality principle</strong><p>Sales transactions, inventory snapshots and movement events have different grains. Before combining them, dates must be standardized, product and location keys aligned, and negative or extreme quantities investigated. Reconciliation is a directional sanity check—not proof that every inventory balance is fully explained.</p></div>
+        </section>
 
-            <h3>Potential Key Performance Indicators</h3>
-            <p>
-                The exact KPI names and calculations should follow the measures
-                implemented in the Power BI report and the definitions in its
-                source data.
-            </p>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr><th>KPI</th><th>Definition</th><th>Business Purpose</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Inventory Level</td><td>Quantity of stock available, based on the dataset's inventory definition.</td><td>Monitor stock availability and inventory position.</td></tr>
-                        <tr><td>Order Fulfilment Rate</td><td>Share of orders fulfilled, subject to the report's fulfilment definition.</td><td>Understand the effectiveness of order fulfilment.</td></tr>
-                        <tr><td>On-Time Delivery Rate</td><td>Share of deliveries completed by the expected date, where delivery dates are available.</td><td>Monitor delivery reliability.</td></tr>
-                        <tr><td>Lead Time</td><td>Elapsed time between the relevant order and receipt or delivery milestones.</td><td>Understand replenishment and fulfilment timing.</td></tr>
-                        <tr><td>Supply Chain Cost</td><td>Cost measure included in the report, such as procurement, shipping or logistics cost.</td><td>Monitor costs and identify potential efficiencies.</td></tr>
-                        <tr><td>Supplier Performance</td><td>Supplier-level measure based on the indicators available in the report.</td><td>Compare supplier outcomes and support reviews.</td></tr>
-                    </tbody>
-                </table>
+        <section class="post" id="dashboards">
+            <header class="major"><h2>4. Power BI dashboards</h2><p>Two views for two different management questions</p></header>
+            <p>The Executive Dashboard provides a high-level view of sales and weekly inventory signals. The Inventory Analysis page moves to monthly stock positions, low-stock percentages and SKU-level detail. Together, they help users move from a broad performance signal to a more focused investigation.</p>
+        </section>
+
+        <section class="post" id="executive-dashboard">
+            <header class="major"><h2>4.1 Executive Dashboard</h2><p>Sales activity and weekly inventory signals</p></header>
+            <figure class="dashboard-shot"><img src="images/supply-chain-executive-dashboard.webp" alt="Power BI Executive Dashboard showing total sales, units sold, net movement quantity, week-end on-hand inventory, weekly trends and category comparisons" loading="lazy" /><figcaption>Executive Dashboard — screenshot supplied for this project. The report includes year and month selectors, location type, region and category filters.</figcaption></figure>
+            <h3>Headline figures shown in the report</h3>
+            <div class="metric-grid">
+                <div class="metric-card"><strong>2,935,851,867</strong><span>Total Sales (as displayed; currency/unit not specified in screenshot)</span></div>
+                <div class="metric-card"><strong>17,450</strong><span>Total Units Sold</span></div>
+                <div class="metric-card"><strong>1,784</strong><span>Net Movement Quantity</span></div>
+                <div class="metric-card"><strong>83</strong><span>Week-End On-Hand Inventory</span></div>
             </div>
+            <h3>What the visuals show</h3>
+            <ul>
+                <li><strong>Weekly sales and inventory trend:</strong> The weekly sales quantity line fluctuates over the displayed period, with a more pronounced rise toward the later weeks. The week-end on-hand inventory line is comparatively stable in the same visual.</li>
+                <li><strong>Weekly sales and low-stock percentage:</strong> Weekly sales bars are plotted alongside a low-stock percentage line, allowing users to compare demand activity with the stock-risk indicator over time.</li>
+                <li><strong>Category sales:</strong> The displayed category values are approximately Grocery 5.1K, Household 4.7K, Personal Care 4.4K and Electronics 3.1K. Grocery is the largest category in this chart.</li>
+                <li><strong>Product comparison:</strong> The scatter plot compares weekly sales quantity with week-end on-hand inventory by product. It can help identify products that merit review because of their relative sales and stock positions.</li>
+                <li><strong>Product detail table:</strong> The table exposes product-level weekly sales and week-end inventory values for follow-up investigation.</li>
+            </ul>
+            <div class="callout"><strong>Management interpretation</strong><p>The executive view is useful for spotting where to investigate—not for diagnosing the cause by itself. For example, a product with high sales and comparatively low on-hand stock may warrant a replenishment review, while a product with high stock and weaker sales may warrant an overstock or demand review. The scatter plot and product table help identify candidates for that follow-up.</p></div>
         </section>
 
-        <!-- 4. DATA AND ANALYSIS APPROACH -->
-        <section class="post">
-            <header class="major">
-                <h2>4. Data Analysis &amp; Business Interpretation</h2>
-            </header>
-            <p>
-                The Power BI report can be used to explore supply chain
-                performance through its available visuals, filters and measures.
-                The analysis areas below provide a structure for interpreting
-                the information without assuming results that are not shown
-                in the underlying report.
-            </p>
-
-            <h3>4.1 Inventory Analysis</h3>
-            <p>
-                Inventory analysis focuses on stock availability and how
-                inventory is distributed across the products, categories
-                or locations represented in the dataset.
-            </p>
-            <h4>Questions to Explore</h4>
+        <section class="post" id="inventory-dashboard">
+            <header class="major"><h2>4.2 Inventory Analysis</h2><p>Monthly stock position, low-stock share and product-level detail</p></header>
+            <figure class="dashboard-shot"><img src="images/supply-chain-inventory-analysis.webp" alt="Power BI Inventory Analysis dashboard showing monthly week-end on-hand inventory and low-stock percentage, SKU counts by on-hand range and a category and product matrix" loading="lazy" /><figcaption>Inventory Analysis — screenshot supplied for this project. The displayed view is filtered to 2026 and includes location type, region and category filters.</figcaption></figure>
+            <h3>2026 monthly inventory pattern</h3>
+            <p>The chart reports the following week-end on-hand inventory (WEOHI) values and low-stock percentages:</p>
+            <div class="table-wrapper"><table>
+                <thead><tr><th>Month</th><th>WEOHI</th><th>Low-stock %</th></tr></thead>
+                <tbody>
+                    <tr><td>January</td><td>67</td><td>52.63%</td></tr><tr><td>February</td><td>89</td><td>41.00%</td></tr><tr><td>March</td><td>99</td><td>39.10%</td></tr><tr><td>April</td><td>92</td><td>41.00%</td></tr><tr><td>May</td><td>87</td><td>40.75%</td></tr><tr><td>June</td><td>80</td><td>37.80%</td></tr><tr><td>July</td><td>76</td><td>37.75%</td></tr><tr><td>August</td><td>74</td><td>40.70%</td></tr><tr><td>September</td><td>77</td><td>38.63%</td></tr><tr><td>October</td><td>85</td><td>36.25%</td></tr><tr><td>November</td><td>89</td><td>37.20%</td></tr><tr><td>December</td><td>84</td><td>44.00%</td></tr>
+                </tbody>
+            </table></div>
+            <h3>How to read this view</h3>
             <ul>
-                <li>Which products or categories account for the largest share of inventory?</li>
-                <li>Are there differences in stock levels across locations?</li>
-                <li>Which items may require replenishment or further investigation?</li>
+                <li><strong>On-hand inventory rises from 67 in January to a peak of 99 in March</strong>, then declines to 74 in August before recovering toward the end of the year.</li>
+                <li><strong>The low-stock percentage is highest in January at 52.63%</strong>, falls during much of the year and reaches its lowest displayed value in October at 36.25%, before increasing to 44.00% in December.</li>
+                <li><strong>SKU count by on-hand range</strong> groups products into 0–20, 21–50, 51–100 and 100+ stock bands. This supports a quick view of how many SKUs sit in different stock ranges; the exact bar values are not labelled in the screenshot.</li>
+                <li><strong>The category/SKU matrix</strong> allows users to expand categories and compare monthly WEOHI and low-stock percentages for individual products.</li>
             </ul>
-            <h4>Business Interpretation</h4>
-            <p>
-                Comparing inventory measures across products and locations
-                can help identify potential stock imbalances. These patterns
-                can inform further investigation and inventory planning.
-            </p>
-
-            <hr />
-
-            <h3>4.2 Order and Delivery Analysis</h3>
-            <p>
-                Order and delivery analysis examines the flow of orders and
-                the delivery measures available in the report.
-            </p>
-            <h4>Questions to Explore</h4>
-            <ul>
-                <li>How does order activity change over the reporting period?</li>
-                <li>What proportion of orders meet the defined delivery expectations?</li>
-                <li>Are there product, supplier or location segments that show different fulfilment patterns?</li>
-            </ul>
-            <h4>Business Interpretation</h4>
-            <p>
-                Reviewing order and delivery trends can help stakeholders
-                identify where fulfilment performance should be investigated
-                further and where process improvements may be useful.
-            </p>
-
-            <hr />
-
-            <h3>4.3 Supplier and Cost Analysis</h3>
-            <p>
-                Supplier and cost analysis considers the supplier-related
-                measures and cost information included in the dataset.
-            </p>
-            <h4>Questions to Explore</h4>
-            <ul>
-                <li>How do the available performance measures vary by supplier?</li>
-                <li>Which cost categories contribute most to the reported total?</li>
-                <li>Are there changes in supplier or cost performance over time?</li>
-            </ul>
-            <h4>Business Interpretation</h4>
-            <p>
-                Comparing suppliers and cost categories can help identify
-                areas for procurement review, further analysis and potential
-                operational efficiencies. Any conclusions should be validated
-                against the business definitions and context behind the data.
-            </p>
+            <div class="callout"><strong>Important interpretation</strong><p>WEOHI and low-stock percentage are different measures. The monthly pattern suggests that stock levels and low-stock exposure should be reviewed together, but the screenshot alone does not establish why either measure changed. The low-stock threshold, denominator and aggregation logic should be documented in the report before the metric is used as a formal service-level KPI.</p></div>
         </section>
 
-        <!-- 5. RECOMMENDATIONS -->
-        <section class="post">
-            <header class="major">
-                <h2>5. Business Recommendations &amp; Action Plan</h2>
-            </header>
-            <p>
-                The following actions are potential next steps that can be
-                assessed using the dashboard findings and validated with
-                operational stakeholders.
-            </p>
+        <section class="post" id="insights">
+            <header class="major"><h2>5. Business insights and recommended investigation</h2><p>What the current report suggests teams should examine next</p></header>
+            <div class="table-wrapper"><table>
+                <thead><tr><th>Observed dashboard signal</th><th>Why it matters</th><th>Recommended follow-up</th></tr></thead>
+                <tbody>
+                    <tr><td>Grocery has the highest displayed category sales quantity (about 5.1K).</td><td>Category demand is not evenly distributed.</td><td>Review Grocery demand and stock coverage at SKU and location level before adjusting replenishment.</td></tr>
+                    <tr><td>January shows the highest displayed low-stock percentage (52.63%).</td><td>The start of the displayed year has a comparatively high low-stock signal.</td><td>Break the month down by SKU, location type, region and category to identify where the signal is concentrated.</td></tr>
+                    <tr><td>Low-stock percentage reaches 36.25% in October and rises to 44.00% in December.</td><td>Low-stock exposure changes over the year and may require seasonal investigation.</td><td>Compare December products and locations with sales patterns, replenishment events and prior months.</td></tr>
+                    <tr><td>Monthly WEOHI peaks at 99 in March and falls to 74 in August.</td><td>The aggregate stock position varies through the year.</td><td>Check whether the change is driven by demand, replenishment cadence, assortment or location mix.</td></tr>
+                    <tr><td>The executive view shows weekly sales, inventory and low-stock indicators together.</td><td>These measures can reveal periods worth investigating, but correlation does not establish cause.</td><td>Drill into the SKU-location level and validate with movement events and daily snapshots.</td></tr>
+                </tbody>
+            </table></div>
+            <h3>Practical decision workflow</h3>
+            <ol>
+                <li><strong>Detect:</strong> Use the executive page to identify a category, period or product that stands out.</li>
+                <li><strong>Locate:</strong> Filter by region, location type and category, then use the inventory matrix to find the SKUs behind the signal.</li>
+                <li><strong>Explain:</strong> Compare sales transactions, daily snapshots and replenishment/adjustment movements for the selected SKU and location.</li>
+                <li><strong>Decide:</strong> Agree whether the right action is replenishment review, stock reallocation, demand-planning review or data-quality investigation.</li>
+                <li><strong>Monitor:</strong> Track the same measures in subsequent periods to see whether the position changes.</li>
+            </ol>
+        </section>
 
-            <h3>Recommendation 1: Strengthen Inventory Monitoring</h3>
+        <section class="post" id="limitations">
+            <header class="major"><h2>6. Scope and interpretation notes</h2></header>
             <ul>
-                <li>Review products and locations with unusually high or low stock levels.</li>
-                <li>Use demand and inventory trends to support replenishment planning.</li>
-                <li>Investigate possible overstock and stockout risks before changing inventory policies.</li>
+                <li>The business case describes Nordmark Retail Group as a fictional mid-sized European omnichannel retailer.</li>
+                <li>The Lite dataset is scoped across 2026–2028, while the supplied Inventory Analysis screenshot shows a 2026 view. The Executive Dashboard screenshot shows year selectors for 2026 and 2027.</li>
+                <li>The Executive Dashboard displays a Total Sales figure of 2,935,851,867, but the screenshot does not show its currency or unit. It is therefore reproduced as displayed without assigning a currency.</li>
+                <li>The dataset specification defines revenue proxy as quantity multiplied by unit price. Do not assume the dashboard's Total Sales card uses that exact calculation until its Power BI measure is checked.</li>
+                <li>Low-stock percentage thresholds and calculation details are not included in the supplied module description. They should be documented alongside the Power BI measure.</li>
+                <li>Supplier performance, delivery reliability and logistics cost are not represented in the five listed Lite Bronze tables. They are not presented here as completed analyses.</li>
             </ul>
+        </section>
 
-            <h3>Recommendation 2: Improve Order Fulfilment Visibility</h3>
-            <ul>
-                <li>Monitor order and delivery indicators regularly.</li>
-                <li>Investigate recurring delays by the relevant supplier, product or location.</li>
-                <li>Use consistent definitions for expected and actual delivery dates.</li>
-            </ul>
-
-            <h3>Recommendation 3: Review Supplier Performance</h3>
-            <ul>
-                <li>Compare suppliers using consistent, clearly defined measures.</li>
-                <li>Discuss recurring performance issues with the relevant procurement and operations teams.</li>
-                <li>Consider quality, reliability, cost and lead time together rather than relying on a single measure.</li>
-            </ul>
-
-            <h3>Recommendation 4: Monitor Costs and Operational Efficiency</h3>
-            <ul>
-                <li>Track the cost categories available in the report over time.</li>
-                <li>Investigate significant changes and understand their operational causes.</li>
-                <li>Evaluate improvement initiatives using agreed baseline measures.</li>
-            </ul>
-
-            <h3>Expected Business Impact</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr><th>Business Area</th><th>Recommended Focus</th><th>Expected Outcome</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Inventory</td><td>Stock monitoring and replenishment review.</td><td>Improved inventory visibility and planning.</td></tr>
-                        <tr><td>Order Fulfilment</td><td>Delivery monitoring and delay investigation.</td><td>Better understanding of fulfilment performance.</td></tr>
-                        <tr><td>Supplier Management</td><td>Consistent supplier performance reviews.</td><td>More informed procurement decisions.</td></tr>
-                        <tr><td>Cost Management</td><td>Cost tracking and operational analysis.</td><td>Greater cost transparency and efficiency opportunities.</td></tr>
-                    </tbody>
-                </table>
+        <section class="post" id="next-steps">
+            <header class="major"><h2>7. Next steps: from visibility to planning</h2><p>A staged path toward decision-support analytics</p></header>
+            <div class="two-col">
+                <div class="info-card"><h3>Near term · Trust the data</h3><ul><li>Standardize dates and product/location keys in the Silver layer.</li><li>Document KPI definitions and low-stock thresholds.</li><li>Run directional checks between sales, movements and inventory snapshots.</li></ul></div>
+                <div class="info-card"><h3>Next · Improve inventory decisions</h3><ul><li>Build SKU-location availability and stock coverage views.</li><li>Identify slow movers and persistent high-stock positions.</li><li>Review replenishment frequency and quantity by SKU and location.</li></ul></div>
+                <div class="info-card"><h3>Later · Coordinate the network</h3><ul><li>Compare store, DC and WEB inventory positions.</li><li>Investigate allocation and rebalancing opportunities.</li><li>Connect demand patterns with replenishment planning.</li></ul></div>
+                <div class="info-card"><h3>Longer term · Measure outcomes</h3><ul><li>Track service level, inventory turns and working-capital efficiency when required data is available.</li><li>Evaluate changes against agreed baselines.</li><li>Use recurring reviews to improve planning confidence and operational stability.</li></ul></div>
             </div>
+            <p>The ambition is not to eliminate uncertainty. It is to make stock risks, trade-offs and data limitations visible early enough for teams to make better-informed decisions.</p>
         </section>
 
-        <!-- 6. INTERACTIVE POWER BI DASHBOARD -->
+        <section class="post" id="live-report">
+            <header class="major"><h2>8. Explore the interactive Power BI report</h2><p>Filter the report to investigate the measures and product detail</p></header>
+            <p>Use the embedded report to change the year, month, location type, region and category selections. Start with the Executive Dashboard for a high-level signal, then move to Inventory Analysis to investigate monthly stock positions and SKU-level patterns.</p>
+            <div class="powerbi-container"><iframe title="Retail Supply Chain Analytics Power BI Report" src="https://app.powerbi.com/view?r=eyJrIjoiMDRmZDkxMGMtNDM4MC00YTA1LTg4ZjAtZjU4M2QxZTg3Njk2IiwidCI6ImIzNjZkYmNkLTRmYzMtNDQ1MS04MmQyLWUyMzk1NjQzMDJjMyIsImMiOjh9" allowfullscreen="true" loading="lazy"></iframe></div>
+            <ul class="actions special"><li><a href="https://app.powerbi.com/view?r=eyJrIjoiMDRmZDkxMGMtNDM4MC00YTA1LTg4ZjAtZjU4M2QxZTg3Njk2IiwidCI6ImIzNjZkYmNkLTRmYzMtNDQ1MS04MmQyLWUyMzk1NjQzMDJjMyIsImMiOjh9" class="button primary" target="_blank" rel="noopener">Open Power BI report</a></li></ul>
+        </section>
+
         <section class="post">
-            <header class="major">
-                <h2>6. Interactive Supply Chain Analytics Dashboard</h2>
-            </header>
-            <p>
-                The Power BI report brings the supply chain analysis into
-                an interactive dashboard. Use the report's available filters
-                and visuals to explore the data, compare relevant segments
-                and investigate operational performance.
-            </p>
-
-            <h3>Explore the Dashboard</h3>
-            <div class="powerbi-container">
-                <iframe
-                    title="Supply Chain Analytics"
-                    src="https://app.powerbi.com/view?r=eyJrIjoiMDRmZDkxMGMtNDM4MC00YTA1LTg4ZjAtZjU4M2QxZTg3Njk2IiwidCI6ImIzNjZkYmNkLTRmYzMtNDQ1MS04MmQyLWUyMzk1NjQzMDJjMyIsImMiOjh9"
-                    allowfullscreen="true"
-                    loading="lazy">
-                </iframe>
-            </div>
-
-            <ul class="actions special">
-                <li>
-                    <a href="https://app.powerbi.com/view?r=eyJrIjoiMDRmZDkxMGMtNDM4MC00YTA1LTg4ZjAtZjU4M2QxZTg3Njk2IiwidCI6ImIzNjZkYmNkLTRmYzMtNDQ1MS04MmQyLWUyMzk1NjQzMDJjMyIsImMiOjh9"
-                       class="button primary" target="_blank" rel="noopener">
-                        Open Interactive Dashboard
-                    </a>
-                </li>
-            </ul>
+            <header class="major"><h2>Project conclusion</h2></header>
+            <p>This project connects retail business context with a practical analytical foundation. The Executive Dashboard makes sales and inventory signals visible at a glance, while Inventory Analysis provides a more detailed view of monthly stock positions, low-stock percentages and product-level patterns.</p>
+            <p>The next analytical step is to connect these signals to the underlying SKU-location data and validate them against sales and inventory movements. That progression—from business question, to trusted data, to investigation, to operational decision—is the central value of the project.</p>
         </section>
-
-        <!-- 7. CONCLUSION -->
-        <section class="post">
-            <header class="major">
-                <h2>7. Conclusion &amp; Business Value</h2>
-            </header>
-            <p>
-                This project demonstrates how Power BI can be used to turn
-                supply chain data into an interactive reporting experience.
-                By bringing operational indicators together, the dashboard
-                helps users explore performance and investigate areas that
-                may require attention.
-            </p>
-            <p>
-                The report provides a foundation for monitoring inventory,
-                order fulfilment, supplier performance and costs, depending
-                on the measures available in the underlying dataset.
-                These insights can support more structured discussions
-                between supply chain, procurement and management teams.
-            </p>
-            <p>
-                The project highlights the value of data visualization
-                and business intelligence in improving operational visibility
-                and supporting data-informed supply chain decisions.
-            </p>
-        </section>
-
     </div>
 
-    <!-- FOOTER -->
-    <footer id="footer">
-        <section class="split contact">
-            <section class="alt">
-                <h3>Location</h3>
-                <p>Budapest, Hungary</p>
-            </section>
-            <section>
-                <h3>Phone</h3>
-                <p>(+36) 205-303-994</p>
-            </section>
-            <section>
-                <h3>Email</h3>
-                <p><a href="mailto:gulmira.kusajynkyzy@gmail.com">gulmira.kusajynkyzy@gmail.com</a></p>
-            </section>
-            <section>
-                <h3>Social</h3>
-                <ul class="icons alt">
-                    <li>
-                        <a href="https://linkedin.com/in/gulmira-kusajynkyzy-1770181b9"
-                           class="icon brands alt fa-linkedin" target="_blank" rel="noopener">
-                            <span class="label">LinkedIn</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/kussaiynkyzy-gulmira"
-                           class="icon brands alt fa-github" target="_blank" rel="noopener">
-                            <span class="label">GitHub</span>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-        </section>
-    </footer>
-
-    <!-- COPYRIGHT -->
-    <div id="copyright">
-        <ul>
-            <li>&copy; Gulmira</li>
-            <li>Design: HTML5 UP</li>
-        </ul>
-    </div>
+    <footer id="footer"><section class="split contact">
+        <section class="alt"><h3>Location</h3><p>Budapest, Hungary</p></section>
+        <section><h3>Email</h3><p><a href="mailto:gulmira.kusajynkyzy@gmail.com">gulmira.kusajynkyzy@gmail.com</a></p></section>
+        <section><h3>Social</h3><ul class="icons alt"><li><a href="https://linkedin.com/in/gulmira-kusajynkyzy-1770181b9" class="icon brands alt fa-linkedin" target="_blank" rel="noopener"><span class="label">LinkedIn</span></a></li><li><a href="https://github.com/kussaiynkyzy-gulmira" class="icon brands alt fa-github" target="_blank" rel="noopener"><span class="label">GitHub</span></a></li></ul></section>
+    </section></footer>
+    <div id="copyright"><ul><li>&copy; Gulmira</li><li>Design: HTML5 UP</li></ul></div>
 </div>
-
-<!-- SCRIPTS -->
-<script src="assets/js/jquery.min.js"></script>
-<script src="assets/js/jquery.scrollex.min.js"></script>
-<script src="assets/js/jquery.scrolly.min.js"></script>
-<script src="assets/js/browser.min.js"></script>
-<script src="assets/js/breakpoints.min.js"></script>
-<script src="assets/js/util.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.scrollex.min.js"></script><script src="assets/js/jquery.scrolly.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script>
 </body>
 </html>
